@@ -9,21 +9,21 @@ The system is written in Python, using the Django framework. The advantage of Py
 
 ### Models
 
-A QuestJS object can have any number of attributes, making it difficult to store in a standard database, which needs pre-defined table columns. The solution here is to store the attributes in a table of their own, with the value (as a string) and links to the object and to some meta-data about the attribute type. The class for that is QAttr.
+A QuestJS object can have any number of attributes, making it difficult to store in a standard database, which needs pre-defined table columns. The solution here is to store the attributes in a table of their own, with the value (as a string) and links to the object and to some meta-data about the attribute type. The class for that is [QAttr].
 
-A Quest object is defined by an object of a class call QObject. All QAttr objects belong to a QObject.
+A Quest object is defined by an object of a class call [QObject]. All QAttr objects belong to a QObject.
 
-A Quest game is defined by an object of a class call QGame. All QObject objects belong to a QGame. This allows the database to potentially handle several games at once, though at present the web server is not capable of doing so.
+A Quest game is defined by an object of a class call [QGame]. All QObject objects belong to a QGame. This allows the database to potentially handle several games at once, though at present the web server is not capable of doing so.
 
-The meta-data for an attribute is in MetaAttr. This records the name of the attribute, a description and a type. Every QAttr belongs to a MetaAttr.
+The meta-data for an attribute is in [MetaAttr]. This records the name of the attribute, a description and a type. Every QAttr belongs to a MetaAttr.
 
-Each attribute meta-data has itself meta-data about the type of attribute; this is its MetaAttrType, and is held in an array internally, rather than the database. Every MetaAttr has a MetaAttrType. The MetaAttrType includes functions to convert the value, and these are stored as lambdas so cannot be stored in the database. There are further methods for saving the attribute as JavaScript and converting from HTTP.
+Each attribute meta-data has itself meta-data about the type of attribute; this is its MetaAttrType, and is held in an array internally, rather than the database. Every MetaAttr has a [MetaAttrType]. The MetaAttrType includes functions to convert the value, and these are stored as lambdas so cannot be stored in the database. There are further methods for saving the attribute as JavaScript and converting from HTTP.
 
 MetaAttr that store objects use a sub-class of MetaAttrType use a sub-class called MetaObjectAttrType.
     
 _Suppose we have an item that is a hat. That object has an alias, "your hat". The alias is stored in a QAttr that has the value, "your hat", with a link to the item and a link to a MetaAttr for the "alias" attribute. The MetaAttr has an attr_type which is "str", indicating that this attribute is handled as a string of up to 50 characters._
 
-Each MetaAttr belongs to a MetaPage; a page corresponds to a section in the editor.
+Each MetaAttr belongs to a [MetaPage]; a page corresponds to a section in the editor.
 
 
 ### Categories
