@@ -19,7 +19,7 @@ The meta-data for an attribute is in [MetaAttr](MetaAttr). This records the name
 
 Each attribute meta-data has itself meta-data about the type of attribute; this is its MetaAttrType, and is held in an array internally, rather than the database. Every MetaAttr has a [MetaAttrType](MetaAttrType). The MetaAttrType includes functions to convert the value, and these are stored as lambdas so cannot be stored in the database. There are further methods for saving the attribute as JavaScript and converting from HTTP.
 
-MetaAttr that store objects use a sub-class of MetaAttrType use a sub-class called MetaObjectAttrType.
+MetaAttr instances that store objects use a sub-class of MetaAttrType called MetaObjectAttrType.
     
 _Suppose we have an item that is a hat. That object has an alias, "your hat". The alias is stored in a QAttr that has the value, "your hat", with a link to the item and a link to a MetaAttr for the "alias" attribute. The MetaAttr has an attr_type which is "str", indicating that this attribute is handled as a string of up to 50 characters._
 
@@ -30,14 +30,14 @@ Each MetaAttr belongs to a [MetaPage](MetaPage); a page corresponds to a section
 
 QObjects, MetaPages and MetaAttrs all have categories, which is the type of object it is.
 
-* _regn:_ A region
+* _regn:_ A region - just a way to help organise locations
 * _room:_ An object that is a location, should have a "region" attribute linking it to a regn
 * _exit:_ An exit, should have a "dest" attribute linking it to a room (these need some wrangling to convert!)
-* _item:_ An object that is an item, should have a "loc" attribute linking it to a room
+* _item:_ An object that is an item, could have a "loc" attribute linking it to a room or to another object (such as a container), but may not
 * _sttg:_ Represents the settings; attributes here will apply to the "settings" in the game
     
-There should only be one sttg object per games.</p>
+There should only be one sttg object per games.
     
-Note that items and locations are handled as quite distinct things, even though in the final game they are all the same thing. I think this helps to keep things simple for users, without any real drawback. When I have items that can be entered I have found it better to have two different objects; one an item that can be examine from outside, the other the location that the player goes into.</p>
+Note that items and locations are handled as quite distinct things, even though in the final game they are all the same thing. I think this helps to keep things simple for users, without any real drawback. When I have items that can be entered I have found it better to have two different objects; one an item that can be examine from outside, the other the location that the player goes into.
     
     
