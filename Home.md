@@ -39,15 +39,23 @@ It uses a simple SQLite database - the default for Django. Django hides all the 
 
 ### File system
 
-Django uses a kind-of top level, which is called "quest" in this instance, and has site-wide settings, and kind-of bottom level that is more specific, called "edit". Thus, when an HTTP request comes in, quest/urls.py is consulted first, and then it is passed to edit/urls. And site-wide settings are in quest/setting.py.
+At the top level, there are only two files of note. The manage.py file is Django itself - you can that to start the server, run tests, etc. It is not modified. The second is the database file, db.sqlite3.
 
-TODO...
+_The "quest" folder:_ Django uses a kind-of top level, which is called "quest" in this instance, and has site-wide settings, and kind-of bottom level that is more specific and you could have several of, in this case there is just one called "edit". Thus, when an HTTP request comes in, quest/urls.py is consulted first, and then it is passed to the right section, and site-wide settings are in quest/setting.py.
 
+_The "edit" folder:_ This is where most of the code is.
 
+The views.py file holds a number of functions that respond to HTTP requests and return an HTML page. It uses classes defined in models.py, as described later. The urls.py file matches a URL request to a function in views.py.
+
+The the admin.py file just registers models for the admin system, while apps.py just sets the name of the section. Obviously tests.py has the unit tests. All of these six files are standard to Django, but modified to the application.
+
+The util.py file has some functions used by models.py, while quest_data.py has a load of initialisation data.
+
+There are also several sub-folders. The migrations folder has database migrations, and can generally be ignored - Django just sorts it out. The help folder has on-line help, in markdown format (a work in progress). The static/edit folder contains static files - the CSS file, but also the support files for QuestJS. The templates/edit folder has the HTML templates, while templatetags defines functions that can be used in templates.
 
 ### Models
 
-Django uses a "model" to represent a record in the database, 
+Django uses a "model" to represent a record/table in the database, and the model definition is used internally to set up the database table. 
 
 A QuestJS object can have any number of attributes, making it difficult to store in a standard database, which needs pre-defined table columns. The solution here is to store the attributes in a table of their own, with the value (as a string) and links to the object and to some meta-data about the attribute type. The class for that is [QAttr](QAttr).
 
