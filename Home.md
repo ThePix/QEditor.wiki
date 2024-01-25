@@ -2,12 +2,35 @@
 
 This Wiki is to explain the inner workings of the editor. If you are using the editor to create games use the help files included.
 
+
+### Architecture
+
+The system uses a web server, with data stored in a SQLite database. Users interact with it via their browser.
+
+The web server runs on the user's device, and is set up so it can only be accessed from that device. This means there are no costs to me (or the user) running the server, though there is some basic set up to do.
+
+
 ### Python/Django
 
-The system is written in Python, using the Django framework. The advantage of Python/Django is the simplicity of getting it up and running, and the ease of database access. I did try building it in JavaScript, using Node.js, which would mean the editor was in the same library as the game engine, but database access is very awkward because of having to wait for the result, and there are various packages required making setting up rather more involved.
+The system is written in Python, using the Django framework. The advantage of Python/Django is the simplicity of getting it up and running, and the ease of database access. I did try building it in JavaScript, using Node.js, which would mean the editor was in the same language as the game engine, but database access is very awkward because of having to wait for the result, and there are various packages required making setting up rather more involved.
+
+
+### SQLite Database
+
+It uses a simple SQLite database - the default for Django. Django hides all the SQL, so this is transparent to the developer. The only [point of interest is that the file db.sqlite3 should be backed up by users occasionally.
+
+
+### File system
+
+Django uses a kind-of top level, which is called "quest" in this instance, and has site-wide settings, and kind-of bottom level that is more specific, called "edit". Thus, when an HTTP request comes in, quest/urls.py is consulted first, and then it is passed to edit/urls. And site-wide settings are in quest/setting.py.
+
+TODO...
+
 
 
 ### Models
+
+Django uses a "model" to represent a record in the database, 
 
 A QuestJS object can have any number of attributes, making it difficult to store in a standard database, which needs pre-defined table columns. The solution here is to store the attributes in a table of their own, with the value (as a string) and links to the object and to some meta-data about the attribute type. The class for that is [QAttr](QAttr).
 
