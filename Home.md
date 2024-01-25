@@ -1,6 +1,23 @@
-# QEditor
-
 This Wiki is to explain the inner workings of the editor. If you are using the editor to create games use the help files included.
+
+
+### Objective
+
+The software's purpose is to facilitate building interactive fiction, and more specifically to allow the user to create a game using the [QuestJS game system](https://github.com/ThePix/QuestJS/wiki). QuestJS runs in the browser, the game comprising a master file, index.html, and a number of linked files, including several JavaScript files. All data is stored as JavaScript code, for example like this:
+
+```javascript
+createItem("me", PLAYER(), {
+  loc:"lounge",
+  synonyms:['me', 'myself'],
+  examine: "Just a regular guy.",
+})
+
+createRoom("lounge", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+})
+```
+
+All objects are collections of attributes, which can vary between them, can be strings, numbers, functions, collections, etc. and can alo vary between games.
 
 
 ### Architecture
