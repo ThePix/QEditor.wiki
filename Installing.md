@@ -1,14 +1,6 @@
-# QEditor
-
-An editor for QuestJS
-
-This is in a fairly early stage of development, so do not expect too much yet! It should be useable on Unix and MacOS, though I have only tried on Windows as that is all I have.
-
-It is written in Python using Django, and is run as a web server. Once it is up and running, access it via your browser. Help files are included, and accessed from within it.
-
 # Get QEditor
 
-Firstly, you need QEditor. Click the "Code" button towards the top right of this page, and select download. The code will be downloaded as a ZIP file; you need to extract that into a convenient location.
+Firstly, you need QEditor. Click the "Code" button towards the top right of the [home page](https://github.com/ThePix/QEditor), and select download. The code will be downloaded as a ZIP file; you need to extract that into a convenient location.
 
 # Install Python/Django
 
@@ -19,17 +11,16 @@ Check it works by typing "python" at a command line. it should take you to an in
 ```
 python -m pip install Django
 ```
-If that does not work, you may need to install PIP first - I have had people say this is the case on Linux. The following may do the trick, but I did not have to do it, so I am not sure.
-```
-wget https://bootstrap.pypa.io/get-pip.py
-python ./get-pip.py
-```
+If that does not work, you may need to install PIP first - I have had people say this is the case on Linux. I suggest you follow the instructions [here](https://pip.pypa.io/en/stable/installation/) to resolve that, and then try to install Django again.
+
+# Run QEditor
+
 With Django installed, go to the folder you unzipped QEditor into, and then run it:
 ```
 cd [whatever folder you unzipped into]
 python manage.py runserver
 ```
-Now open up yuour browser, and go to http://localhost:8000. You should see a welcome page, with a link to the editor. Click the link, and check it works okay.
+Now open up your browser, and go to http://localhost:8000. You should see a welcome page, with a link to the editor. Click the link, and check it works okay.
 
 # Install QuestJS
 
