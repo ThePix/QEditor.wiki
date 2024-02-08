@@ -1,6 +1,6 @@
 # Get QEditor
 
-Firstly, you need QEditor. Click the "Code" button towards the top right of the [home page](https://github.com/ThePix/QEditor), and select download. The code will be downloaded as a ZIP file; you need to extract that into a convenient location.
+Firstly, you need QEditor. Click the "Code" button towards the top right of the [home page](https://github.com/ThePix/QEditor), and select "Download ZIP". The code will be downloaded as a ZIP file; you need to extract that into a convenient location.
 
 # Install Python/Django
 
