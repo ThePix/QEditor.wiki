@@ -88,4 +88,21 @@ There should only be one sttg object per games.
     
 Note that items and locations are handled as quite distinct things, even though in the final game they are all the same thing. I think this helps to keep things simple for users, without any real drawback. When I have items that can be entered I have found it better to have two different objects; one an item that can be examine from outside, the other the location that the player goes into.
     
+
+
+# To-Do List
+
+Some areas for improvement
+
+* Export facility, with versioning and options for play vs beta
+* Better script support. Should be possible to check code if we know what the parameters are. Use Blockly?
+* Responses (in the QuestJS sense) - used by ask/tell, reactions and other things
+* Easy way to add custom attributes
+* Better styling, including icons for links on home page
+* Better testing, in particular for views.py
+* Multiple game handling
+* Use Push API (https://developer.mozilla.org/en-US/docs/Web/API/Push_API) and JSON/XMLHttp to update pages
+* Import from Quest 5
+* Import from QuestJS
+
     
