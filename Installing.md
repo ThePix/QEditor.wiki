@@ -27,7 +27,7 @@ Now open up your browser, and go to http://localhost:8000. You should see a welc
 If you try to play the game, it will not work yet. You need to add the QuestJS files. These are not included as they get updated separately. If a new version of QuestJS comes out, this software does not get updated, but you can download the new version and install the files just the same
 
 QuestJS can be found here:
-https://github.com/ThePix/QuestJS/wiki
+https://github.com/ThePix/QuestJS
 
 Click on the Code button (kind of middle-right), and select "Download Zip" from the drop-down, just as you did with QEDitor. Unzip the file, and then you need to copy across three folders - "assets", "lang" and "lib" - from there to the "edit/static/edit/" folder. You should then be able to play your game from the editor.
 
