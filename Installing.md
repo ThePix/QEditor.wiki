@@ -29,7 +29,11 @@ If you try to play the game, it will not work yet. You need to add the QuestJS f
 QuestJS can be found here:
 https://github.com/ThePix/QuestJS
 
-Click on the Code button (kind of middle-right), and select "Download Zip" from the drop-down, just as you did with QEDitor. Unzip the file, and then you need to copy across three folders - "assets", "lang" and "lib" - from there to the "edit/static/edit/" folder. You should then be able to play your game from the editor.
+Click on the Code button (kind of middle-right), and select "Download Zip" from the drop-down, just as you did with QEDitor. Unzip the file, and then you need to copy across three folders - "assets", "lang" and "lib" - from there to the "edit/static/edit/" folder. 
+
+![image](https://github.com/ThePix/QEditor/assets/9852110/28ac77f7-540d-4b0e-ab5f-748ad3cd87f4)
+
+You should then be able to play your game from the editor.
 
 # Super-user
 
