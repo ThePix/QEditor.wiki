@@ -30,7 +30,20 @@ class MetaAttr(models.Model):
 
 These are also used to define database migrations by the way; that is, Django will create migrations that will generate new tables based on what you have here.
 
-Meta-attributes belong to a page; this defines the tab they appear on on the web page. This relationship is defined in the botmom line above. In the database, each MetaAttr object has a page_id field, which stored the id of the page it belongs to. Once set up you can use the attribute pretty much as though it is just a normal assignment
+You use the "objects" attribute of the class to access the database (unless you already have an instance of it).
+
+```
+MetaAttr.objects.all()
+MetaAttr.objects.create(page=home_page, name='Examine')
+MetaAttr.objects.get(name=name, category=category)
+MetaAttr.objects.all().delete()
+```
+
+#### Many-to-one
+
+Meta-attributes belong to a page; this defines the tab they appear on on the web page. This relationship is defined in the bottom line above, where it says ForeignKey. It is known as a many-to-one relation because there are (potentially) many meta-attributes to one page; a common feature of databases.
+
+In the database, each MetaAttr object has a page_id field, which stored the id of the page it belongs to. Once set up you can use the attribute pretty much as though it is just a normal assignment
 
 ```
 ma = MetaAttr(page=my_page)
@@ -38,3 +51,8 @@ print('belongs to ' + ma.page.name)
 ma.page = my_other_page
 ```
 
+If you want all the meta-attributes for a page, you use the set, which is a query, so you also need `all()`.
+
+```
+atts = my_page.metaattr_set.all()
+```
