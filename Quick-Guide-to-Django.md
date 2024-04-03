@@ -10,7 +10,7 @@ A view is a function that is passed a request object, does stuff, and returns a 
 
 The function will also get passed the id of the object, if applicable, and in that case the fist thing to do is grab the actual object out of the database. The is usually done with get_object_or_404 - if the object is not found it will throw a 404 error for us.
 
-You might want to update the object or do other things here, before creating a `context` dictionary, wich is just a container for data t pass to a template.
+You might want to update the object or do other things here, before creating a `context` dictionary, which is just a container for data to pass to a template (each key will be available as a variable in the template).
 
 The HTTP response is created with `render`, which takes the name of a template and the context. Alternatively, you can return a redirect response with `redirect`.
 
